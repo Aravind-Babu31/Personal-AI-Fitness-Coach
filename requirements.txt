@@ -1,0 +1,12 @@
+streamlit==1.34.0
+langchain==0.1.20
+langchain-ollama==0.1.1
+langchain-chroma==0.1.2
+chroma-db==0.4.24
+chromadb==0.4.24
+ollama==0.1.48
+pillow==10.2.0
+reportlab==4.0.9
+weasyprint==60.2
+crewai==0.30.10
+python-dotenv==1.0.0

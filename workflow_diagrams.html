@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal AI Fitness Coach - Workflow Diagrams</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 3px solid #2196F3;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            color: #666;
+        }
+        
+        .header .date {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 10px;
+        }
+        
+        .diagram-section {
+            margin-bottom: 80px;
+            page-break-inside: avoid;
+        }
+        
+        .diagram-title {
+            font-size: 1.8em;
+            color: #1976D2;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-left: 5px solid #2196F3;
+            padding-left: 15px;
+        }
+        
+        .diagram-description {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .diagram-description h3 {
+            color: #1976D2;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .diagram-description ul {
+            margin-left: 20px;
+            color: #555;
+        }
+        
+        .diagram-description li {
+            margin-bottom: 6px;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            overflow-x: auto;
+        }
+        
+        .diagram-footer {
+            text-align: right;
+            color: #999;
+            font-size: 0.85em;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .toc {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            border: 2px solid #2196F3;
+        }
+        
+        .toc h2 {
+            color: #1976D2;
+            margin-bottom: 20px;
+        }
+        
+        .toc ol {
+            margin-left: 20px;
+        }
+        
+        .toc li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .toc a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid #2196F3;
+            color: #666;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .tech-stack {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .tech-stack strong {
+            color: #2e7d32;
+        }
+        
+        .key-insights {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .key-insights strong {
+            color: #e65100;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+                padding: 20px;
+            }
+            
+            .diagram-section {
+                page-break-inside: avoid;
+                margin-bottom: 40px;
+            }
+            
+            .mermaid {
+                page-break-inside: avoid;
+            }
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .print-button:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ Print to PDF</button>
+    
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🏋️ Personal AI Fitness Coach</h1>
+            <p>Complete Workflow & Architecture Documentation</p>
+            <div class="date">Generated on April 20, 2026</div>
+        </div>
+        
+        <!-- TABLE OF CONTENTS -->
+        <div class="toc">
+            <h2>📑 Table of Contents</h2>
+            <ol>
+                <li><a href="#diagram1">System Workflow Diagram</a></li>
+                <li><a href="#diagram2">Data Flow Architecture</a></li>
+                <li><a href="#diagram3">Project Implementations & Variants</a></li>
+                <li><a href="#diagram4">Chat Message Processing Sequence</a></li>
+                <li><a href="#techstack">Technology Stack Overview</a></li>
+            </ol>
+        </div>
+        
+        <!-- DIAGRAM 1: SYSTEM WORKFLOW -->
+        <div class="diagram-section" id="diagram1">
+            <h2 class="diagram-title">1️⃣ System Workflow Diagram</h2>
+            
+            <div class="diagram-description">
+                <h3>Overview</h3>
+                <p>This diagram shows the complete flow of the application from user interaction through various processing paths to final output delivery.</p>
+                <ul>
+                    <li><strong>Input Processing:</strong> Detects if user input is meal analysis, chat message, or profile update</li>
+                    <li><strong>Meal Analysis Path:</strong> Processes food photos and descriptions for nutrition breakdown</li>
+                    <li><strong>Profile Update Path:</strong> Extracts and updates user information (age, weight, height, goals, diet, equipment)</li>
+                    <li><strong>Chat Query Path:</strong> Retrieves context from memory and generates personalized responses</li>
+                    <li><strong>Sidebar Refresh:</strong> Auto-updates user profile display when changes are detected</li>
+                </ul>
+            </div>
+            
+            <div class="mermaid">
+                <div>
+                    graph TD
+                    A[User Interaction] -->|Streamlit Web UI| B{User Input Type}
+                    
+                    B -->|Meal Photo + Description| C[Meal Analysis Module]
+                    B -->|Chat Message| D{Message Type Detection}
+                    B -->|Profile Update| E[Profile Update Handler]
+                    
+                    C -->|Extract Meal Description| F[Ollama LLM - Gemma2:2b]
+                    F -->|Nutrition Analysis| G[Nutritionist Agent Response]
+                    G -->|Save to Progress| H[(Progress History<br/>JSON)]
+                    G -->|Display to User| A
+                    
+                    D -->|Profile Update Request| E
+                    D -->|Fitness/Nutrition Question| I[Chat Handler]
+                    
+                    E -->|Extract Profile Info<br/>Age, Weight, Height, Goal, Diet, Equipment| J[(User Profile<br/>JSON)]
+                    E -->|Detect Weight Changes<br/>gained/lost X kg| K[Weight Calculator]
+                    K -->|Update Weight| J
+                    E -->|Save to File| J
+                    E -->|Save Progress Record| H
+                    E -->|Generate Confirmation| F
+                    E -->|Rerun Sidebar| L[Sidebar Display<br/>Updated Profile]
+                    L -->|Display Latest Info| A
+                    
+                    I -->|Retrieve Relevant Memory| M[(Chroma Vector DB<br/>Semantic Search)]
+                    M -->|K=3 Similar Docs| I
+                    I -->|Load Current Profile| J
+                    I -->|Load Memory Context| I
+                    I -->|Build Full Context| N[LLM Input Pipeline]
+                    N -->|Send to Ollama LLM| F
+                    F -->|Coach Response| O[Generate Answer]
+                    O -->|Save to Chat Memory<br/>Every 5 Messages| M
+                    O -->|Update Chat History| P[(Session State<br/>Messages)]
+                    O -->|Display Response| A
+                    
+                    J -->|Auto-Load on Start| Q[App Initialization]
+                    Q -->|Load LLM Model| R[ChatOllama<br/>Gemma2:2b]
+                    Q -->|Load Embeddings| S[OllamaEmbeddings<br/>Gemma2:2b]
+                    Q -->|Initialize Vector DB| M
+                </div>
+            </div>
+            
+            <div class="diagram-footer">System Workflow - Complete Application Flow</div>
+        </div>
+        
+        <!-- DIAGRAM 2: DATA FLOW ARCHITECTURE -->
+        <div class="diagram-section" id="diagram2">
+            <h2 class="diagram-title">2️⃣ Data Flow Architecture</h2>
+            
+            <div class="diagram-description">
+                <h3>Overview</h3>
+                <p>This diagram illustrates how data moves through the system across five distinct layers: Input, Processing, LLM, Storage, and Output.</p>
+                <ul>
+                    <li><strong>Input Layer:</strong> Streamlit UI captures chat, photos, and profile updates</li>
+                    <li><strong>Processing Layer:</strong> Message detection, profile extraction, memory retrieval</li>
+                    <li><strong>LLM Layer:</strong> Ollama runtime with Gemma 2B model and embeddings generation</li>
+                    <li><strong>Storage Layer:</strong> JSON files for static data, Vector DB for semantic memory</li>
+                    <li><strong>Output Layer:</strong> Sidebar profile, chat messages, and nutrition analysis display</li>
+                </ul>
+            </div>
+            
+            <div class="mermaid">
+                <div>
+                    graph LR
+                    subgraph Input["User Input"]
+                        UI["Streamlit UI<br/>Chat/Photo/Profile"]
+                    end
+                    
+                    subgraph Processing["Processing Layer"]
+                        DET["Message Type<br/>Detector"]
+                        EXT["Profile Info<br/>Extractor"]
+                        REG["Regex Parser<br/>Age, Weight, Height<br/>Goal, Diet, Equip"]
+                        MEM["Memory<br/>Retriever"]
+                    end
+                    
+                    subgraph LLM["Language Model Layer"]
+                        OLL["Ollama Runtime"]
+                        GEM["Gemma 2B<br/>Model"]
+                        EMB["Embeddings<br/>Generator"]
+                    end
+                    
+                    subgraph Storage["Data Storage Layer"]
+                        PROF["user_profile.json<br/>Static Profile Data"]
+                        PROG["progress_history.json<br/>Weight & Goal Log"]
+                        CHROMA["Chroma Vector DB<br/>Semantic Memory<br/>Conversation History"]
+                    end
+                    
+                    subgraph Output["Output Display"]
+                        SIDEBAR["Sidebar<br/>Current Profile"]
+                        CHAT["Chat Display<br/>Coach Responses"]
+                        ANALYSIS["Nutrition Analysis<br/>Meal Breakdown"]
+                    end
+                    
+                    UI -->|Raw Text| DET
+                    DET -->|Profile Update| EXT
+                    DET -->|Chat Query| MEM
+                    
+                    EXT -->|Parse with Regex| REG
+                    REG -->|Extracted Values| PROF
+                    
+                    PROF -->|Load Current State| LLM
+                    MEM -->|Retrieve K=3 Docs| CHROMA
+                    CHROMA -->|Context| LLM
+                    
+                    LLM -->|Generate Text| GEM
+                    LLM -->|Create Embeddings| EMB
+                    
+                    GEM -->|Response| CHAT
+                    GEM -->|Nutrition Info| ANALYSIS
+                    EMB -->|Save Memory| CHROMA
+                    
+                    REG -->|Save History| PROG
+                    GEM -->|Track Progress| PROG
+                    
+                    PROF -->|Display| SIDEBAR
+                    PROG -->|Show History| SIDEBAR
+                </div>
+            </div>
+            
+            <div class="diagram-footer">Data Flow - Five-Layer Architecture</div>
+        </div>
+        
+        <!-- DIAGRAM 3: PROJECT IMPLEMENTATIONS -->
+        <div class="diagram-section" id="diagram3">
+            <h2 class="diagram-title">3️⃣ Project Implementations & Variants</h2>
+            
+            <div class="diagram-description">
+                <h3>Overview</h3>
+                <p>This project has four different implementations, each showcasing different architectural patterns and use cases.</p>
+                <ul>
+                    <li><strong>app.py:</strong> Production-ready Streamlit web application with full feature set</li>
+                    <li><strong>fitness_coach_crew.py:</strong> CrewAI-based multi-agent implementation with specialized roles</li>
+                    <li><strong>fitness_coach_with_memory.py:</strong> Advanced memory system with proactive coaching capabilities</li>
+                    <li><strong>simple_fitness_coach.py:</strong> Basic CLI prototype for testing core coaching logic</li>
+                </ul>
+            </div>
+            
+            <div class="mermaid">
+                <div>
+                    graph TD
+                    PROJ["Personal AI Fitness Coach<br/>Main Project"]
+                    
+                    PROJ -->|Primary Implementation| APP["app.py<br/>Streamlit Web App<br/>Production Deployment"]
+                    PROJ -->|Agent-Based Variant| CREW["fitness_coach_crew.py<br/>CrewAI Multi-Agent<br/>Sequential Task Processing"]
+                    PROJ -->|Advanced Memory Variant| MEM["fitness_coach_with_memory.py<br/>Memory-Backed System<br/>Proactive Coaching"]
+                    PROJ -->|Basic CLI Variant| SIMPLE["simple_fitness_coach.py<br/>CLI Chat Interface<br/>Prototype Version"]
+                    
+                    APP -->|Uses| TECH1["Tech Stack:<br/>Streamlit UI<br/>LangChain<br/>Ollama<br/>Gemma 2B"]
+                    APP -->|Features| F1["✓ Persistent Profile<br/>✓ Meal Analysis<br/>✓ Chat History<br/>✓ Progress Tracking<br/>✓ Vector Memory"]
+                    APP -->|Data| D1["user_profile.json<br/>progress_history.json<br/>Chroma VectorDB"]
+                    
+                    CREW -->|Uses| TECH2["Tech Stack:<br/>CrewAI Framework<br/>Ollama<br/>Gemma 2B"]
+                    CREW -->|Features| F2["✓ Multi-Agent Crew<br/>✓ 3 Specialized Agents<br/>  - Fitness Coach<br/>  - Nutritionist<br/>  - Motivator<br/>✓ Sequential Tasks<br/>✓ Collaborative Response"]
+                    
+                    MEM -->|Uses| TECH3["Tech Stack:<br/>LangChain<br/>Chroma VectorDB<br/>Ollama<br/>Gemma 2B"]
+                    MEM -->|Features| F3["✓ Semantic Memory<br/>✓ Proactive Responses<br/>✓ Context Retrieval<br/>✓ Batch Memory Ops<br/>✓ Long Context"]
+                    
+                    SIMPLE -->|Uses| TECH4["Tech Stack:<br/>LangChain<br/>Ollama<br/>Gemma 2B"]
+                    SIMPLE -->|Features| F4["✓ Basic Chat<br/>✓ Simple Prompting<br/>✓ CLI Interface<br/>✓ Profile Memory<br/>✓ Conversation History"]
+                    
+                    APP -.->|Recommended| CHECK["✅ PRODUCTION READY<br/>Full Features<br/>User-Friendly<br/>Persistent Data"]
+                    CREW -.->|Experimental| CHECK2["🔄 MULTI-AGENT DEMO<br/>Advanced Pattern<br/>Modular Design"]
+                    MEM -.->|Development| CHECK3["📚 MEMORY FOCUSED<br/>Semantic Search<br/>Context-Aware"]
+                </div>
+            </div>
+            
+            <div class="diagram-footer">Project Architecture - Four Different Implementations</div>
+        </div>
+        
+        <!-- DIAGRAM 4: CHAT MESSAGE PROCESSING -->
+        <div class="diagram-section" id="diagram4">
+            <h2 class="diagram-title">4️⃣ Chat Message Processing Sequence</h2>
+            
+            <div class="diagram-description">
+                <h3>Overview</h3>
+                <p>This sequence diagram shows the step-by-step processing of a user message through the system, including profile detection and memory management.</p>
+                <ul>
+                    <li><strong>Message Detection:</strong> Identifies if input is profile update or fitness question</li>
+                    <li><strong>Profile Extraction:</strong> Uses regex patterns to parse user information</li>
+                    <li><strong>Memory Retrieval:</strong> Performs similarity search for context-relevant previous conversations</li>
+                    <li><strong>LLM Processing:</strong> Generates personalized response using Ollama Gemma 2B</li>
+                    <li><strong>Memory Persistence:</strong> Saves conversation every 5 messages to vector database</li>
+                </ul>
+            </div>
+            
+            <div class="mermaid">
+                <div>
+                    sequenceDiagram
+                    participant User as👤 User
+                    participant UI as🌐 Streamlit UI
+                    participant Detect as🔍 Message Detector
+                    participant Extract as📋 Profile Extractor
+                    participant Retrieve as🧠 Memory Retriever
+                    participant LLM as🤖 Ollama LLM
+                    participant DB as💾 Chroma DB
+
+                    User->>UI: Types message
+                    UI->>Detect: Analyze message type
+                    
+                    alt Profile Update Detected
+                        Detect->>Extract: Extract profile info
+                        Extract->>Extract: Regex parse: age, weight, height, goal, diet, equipment
+                        Extract->>UI: Update sidebar display
+                        Extract->>LLM: Generate confirmation
+                        LLM->>UI: Show confirmation
+                        Extract->>DB: Save to JSON files
+                    else Fitness/Nutrition Question
+                        Detect->>Retrieve: Retrieve memory context
+                        Retrieve->>DB: Similarity search (k=3)
+                        DB->>Retrieve: Return relevant docs
+                        
+                        Retrieve->>LLM: Build context prompt with:<br/>- Current profile<br/>- User question<br/>- Memory docs (k=3)
+                        
+                        LLM->>LLM: Process with Gemma 2B<br/>Generate response
+                        LLM->>UI: Return coach answer
+                        
+                        UI->>UI: Display response in chat
+                        
+                        alt Every 5 messages
+                            LLM->>DB: Save to vector memory
+                            DB->>DB: Create embeddings<br/>Store conversation
+                        end
+                    end
+                    
+                    UI->>User: Display response
+                    
+                    Note over User,DB: Cycle repeats for next message
+                </div>
+            </div>
+            
+            <div class="diagram-footer">Chat Processing - Detailed Sequence Flow</div>
+        </div>
+        
+        <!-- TECHNOLOGY STACK -->
+        <div class="diagram-section" id="techstack">
+            <h2 class="diagram-title">🛠️ Technology Stack Overview</h2>
+            
+            <div class="tech-stack">
+                <strong>Frontend:</strong> Streamlit (Interactive web UI with real-time updates)
+            </div>
+            
+            <div class="tech-stack">
+                <strong>Language Model:</strong> Ollama with Gemma 2B (Local, privacy-first, no API costs)
+            </div>
+            
+            <div class="tech-stack">
+                <strong>LLM Framework:</strong> LangChain (Abstracts LLM integration, memory management)
+            </div>
+            
+            <div class="tech-stack">
+                <strong>Multi-Agent Framework:</strong> CrewAI (Optional, for multi-agent implementations)
+            </div>
+            
+            <div class="tech-stack">
+                <strong>Vector Database:</strong> Chroma (Local semantic search, conversation memory)
+            </div>
+            
+            <div class="tech-stack">
+                <strong>Embeddings:</strong> Ollama Embeddings with Gemma 2B (Consistent with LLM)
+            </div>
+            
+            <div class="tech-stack">
+                <strong>Data Persistence:</strong> JSON files (user_profile.json, progress_history.json)
+            </div>
+            
+            <div class="tech-stack">
+                <strong>Session Management:</strong> Streamlit Session State (In-memory message history)
+            </div>
+            
+            <h3 style="margin-top: 30px; color: #1976D2;">Key Insights</h3>
+            
+            <div class="key-insights">
+                ✅ <strong>Local-First Architecture:</strong> Everything runs locally - no cloud dependencies, maximum privacy
+            </div>
+            
+            <div class="key-insights">
+                ✅ <strong>Cost-Effective:</strong> Uses open-source Gemma 2B model - eliminates API costs
+            </div>
+            
+            <div class="key-insights">
+                ✅ <strong>Semantic Memory:</strong> Vector database provides intelligent context retrieval
+            </div>
+            
+            <div class="key-insights">
+                ✅ <strong>Modular Design:</strong> Multiple implementations showcase different architectural patterns
+            </div>
+            
+            <div class="key-insights">
+                ✅ <strong>Production-Ready:</strong> Persistent state, error handling, user-friendly UI
+            </div>
+            
+            <div class="key-insights">
+                ✅ <strong>Scalable Pattern:</strong> Agent-based architecture allows adding new specialist roles
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p><strong>Personal AI Fitness Coach</strong> - Complete Workflow Documentation</p>
+            <p>4 Comprehensive Diagrams | Full Architecture Overview | Technology Stack Details</p>
+            <p style="font-size: 0.85em; color: #999;">This document can be printed to PDF using your browser's print function or the button in the top-right corner.</p>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+        mermaid.contentLoaded();
+    </script>
+</body>
+</html>
